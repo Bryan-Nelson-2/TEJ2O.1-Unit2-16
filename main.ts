@@ -1,41 +1,33 @@
 /* Copyright (c) 2020 MTHS All rights reserved
  *
- * Created by: XXX
- * Created on: Sep 2020
+ * Created by: Bryan
+ * Created on: Dec 18 2025
  * This program ...
 */
 
-// variables
-let distanceOfObstacle: number = 0
+// variable
+let distanceToObjest: number = 0
 
-// cleans
-radio.setGroup(15)
+// setup
+radio.setGroup(16)
 basic.clearScreen()
-basic.showIcon(IconNames.Giraffe)
+basic.showIcon(IconNames.Happy)
 
-// radio get
-radio.onReceivedString(function (receivedString: string) {
-    basic.clearScreen()
-    basic.showString(receivedString)
-    basic.showIcon(IconNames.Happy)
-})
-
-// grabs distance
 while (true) {
-    distanceOfObstacle = sonar.ping(
+    // gets the distance
+    distanceToObjest = sonar.ping(
         DigitalPin.P12,
         DigitalPin.P13,
         PingUnit.Centimeters
     )
-    if (distanceOfObstacle < 10) {
-        basic.clearScreen()
-        basic.showNumber(distanceOfObstacle)
-        radio.sendString('Too Close bub')
-        basic.pause(1000)
+    basic.showIcon(IconNames.Happy)
+
+    if (distanceToObjest < 10) {
+        radio.sendString("Too Close")
+        basic.showIcon(IconNames.No)
+        basic.pause(500)
     } else {
-        basic.clearScreen()
-        basic.showNumber(distanceOfObstacle)
-        radio.sendString("")
-        basic.pause(1000)
+        basic.showIcon(IconNames.Yes)
+        basic.pause(500)
     }
 }
